@@ -1,0 +1,12 @@
+com\projectzenith\dto\RegisterRequest.class
+com\projectzenith\service\UserService.class
+com\projectzenith\entity\Performance.class
+com\projectzenith\repository\PerformanceRepository.class
+com\projectzenith\ProjectZenithApplication.class
+com\projectzenith\controller\PerformanceController.class
+com\projectzenith\dto\LoginRequest.class
+com\projectzenith\entity\User.class
+com\projectzenith\controller\AuthController.class
+com\projectzenith\config\WebConfig.class
+com\projectzenith\service\PerformanceService.class
+com\projectzenith\repository\UserRepository.class

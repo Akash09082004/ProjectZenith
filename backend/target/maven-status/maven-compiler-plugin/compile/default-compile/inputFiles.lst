@@ -1,0 +1,12 @@
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\dto\RegisterRequest.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\entity\Performance.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\dto\LoginRequest.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\repository\PerformanceRepository.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\service\PerformanceService.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\entity\User.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\controller\PerformanceController.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\ProjectZenithApplication.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\repository\UserRepository.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\service\UserService.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\config\WebConfig.java
+D:\Coding\ProjectZenith\backend\src\main\java\com\projectzenith\controller\AuthController.java

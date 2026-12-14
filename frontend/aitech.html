@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Zenith | AI Technology</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;600;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --neon-cyan: #00f2ea;
+            --neon-purple: #bd00ff;
+            --dark-base: #05070a;
+            --glass: rgba(10, 20, 30, 0.8);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            color: white;
+            background-color: var(--dark-base);
+            background-image: 
+                linear-gradient(rgba(5, 7, 10, 0.9), rgba(5, 7, 10, 0.9)),
+                url('https://www.transparenttextures.com/patterns/cubes.png'); /* Tech Pattern */
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 4rem; position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 242, 234, 0.2);
+            background: rgba(5, 7, 10, 0.9);
+        }
+        .logo { font-family: 'Teko', sans-serif; font-size: 2rem; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        .nav-links a { text-decoration: none; color: #94a3b8; font-weight: 600; font-size: 1.1rem; margin: 0 15px; transition: 0.3s; text-transform: uppercase; }
+        .nav-links a:hover, .nav-links a.active { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+
+        /* HEADER */
+        .tech-header {
+            text-align: center; padding: 4rem 1rem;
+            background: radial-gradient(circle at center, rgba(0, 242, 234, 0.1) 0%, transparent 70%);
+        }
+        .tech-header h1 { font-family: 'Teko', sans-serif; font-size: 5rem; margin: 0; line-height: 1; text-transform: uppercase; }
+        .tech-header p { font-family: 'Share Tech Mono', monospace; color: var(--neon-cyan); letter-spacing: 2px; }
+
+        /* --- THE X-RAY DEMO SECTION --- */
+        .demo-section {
+            display: flex; justify-content: center; align-items: center; padding: 4rem; gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .visual-container {
+            width: 500px; height: 600px; position: relative;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 242, 234, 0.1);
+        }
+
+        .visual-bg {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(100%) contrast(1.2);
+        }
+
+        /* The Skeleton Overlay (Canvas simulation) */
+        .skeleton-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://cdn.dribbble.com/users/3931690/screenshots/16697880/media/f96594248574768393527a296c0964d3.png?resize=800x600&vertical=center'); /* Placeholder Skeleton Image */
+            background-size: cover;
+            opacity: 0;
+            transition: opacity 0.5s;
+            mix-blend-mode: screen;
+        }
+
+        /* Scanning Line */
+        .scanner-bar {
+            position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            animation: scan 3s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan { 0% { top: 0%; } 50% { top: 100%; } 100% { top: 0%; } }
+
+        .visual-container:hover .skeleton-overlay { opacity: 1; }
+
+        /* Right Side Text */
+        .tech-info { max-width: 500px; }
+        .tech-info h2 { font-family: 'Teko'; font-size: 3rem; margin: 0; color: white; }
+        .tech-info p { color: #94a3b8; font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px; }
+
+        /* Tech Points */
+        .tech-point {
+            display: flex; align-items: start; gap: 15px; margin-bottom: 20px;
+            background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border-left: 3px solid var(--neon-cyan);
+        }
+        .tech-point i { font-size: 1.5rem; color: var(--neon-cyan); margin-top: 5px; }
+        .point-title { font-weight: 700; font-size: 1.2rem; display: block; margin-bottom: 5px; color: white; }
+        .point-desc { font-size: 0.9rem; color: #aaa; }
+
+        /* --- METRICS GRID --- */
+        .metrics-section { padding: 4rem; text-align: center; }
+        .grid-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;
+        }
+        
+        .metric-card {
+            background: var(--glass); padding: 2rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);
+            position: relative; overflow: hidden; transition: 0.3s;
+        }
+        .metric-card:hover { transform: translateY(-10px); border-color: var(--neon-purple); box-shadow: 0 0 30px rgba(189, 0, 255, 0.2); }
+        
+        .metric-icon { font-size: 3rem; color: var(--neon-purple); margin-bottom: 15px; }
+        .metric-title { font-family: 'Teko'; font-size: 1.8rem; margin-bottom: 10px; }
+        .metric-text { font-size: 0.9rem; color: #94a3b8; }
+
+        /* --- TECH STACK --- */
+        .stack-section { padding: 4rem; background: rgba(0,0,0,0.5); text-align: center; }
+        .stack-logos { display: flex; justify-content: center; gap: 40px; margin-top: 30px; flex-wrap: wrap; }
+        .stack-item { text-align: center; opacity: 0.7; transition: 0.3s; }
+        .stack-item:hover { opacity: 1; transform: scale(1.1); }
+        .stack-item i { font-size: 4rem; margin-bottom: 10px; display: block; }
+        
+        /* FOOTER (Same as others) */
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 2rem; color: #475569; font-size: 0.85rem; text-align: center; margin-top: auto; }
+
+        @media (max-width: 900px) {
+            .demo-section { flex-direction: column; text-align: center; }
+            .visual-container { width: 100%; height: 400px; }
+            .tech-point { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bolt" style="color:var(--neon-cyan)"></i> PROJECT<span>ZENITH</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scouting.html">Scouting</a>
+            <a href="#" class="active">AI Tech</a>
+            <a href="#">About</a>
+        </div>
+        <a href="index.html" style="text-decoration:none; color:var(--neon-cyan); font-weight:bold; border:1px solid var(--neon-cyan); padding:5px 15px; border-radius:20px;">LOGIN</a>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="tech-header">
+        <p>SYSTEM ARCHITECTURE /// V 1.0</p>
+        <h1>Precision Beyond <br> <span style="color:var(--neon-cyan)">Human Eyes</span></h1>
+    </div>
+
+    <!-- MAIN TECH SECTION -->
+    <div class="demo-section">
+        
+        <!-- VISUAL DEMO (The Cool Part) -->
+        <div class="visual-container">
+            <div class="scanner-bar"></div>
+            <!-- Base Image -->
+            <img src="https://images.unsplash.com/photo-1593341646261-fa506440c340?q=80&w=600&auto=format&fit=crop" class="visual-bg">
+            <!-- Skeleton Overlay (Visible on Hover) -->
+            <div class="skeleton-overlay"></div>
+            
+            <div style="position:absolute; bottom:20px; left:20px; background:rgba(0,0,0,0.7); padding:5px 10px; border-radius:5px; border:1px solid var(--neon-cyan); color:var(--neon-cyan); font-family:'Share Tech Mono';">
+                STATUS: TRACKING JOINTS...
+            </div>
+        </div>
+
+        <!-- EXPLANATION -->
+        <div class="tech-info">
+            <h2>COMPUTER VISION ENGINE</h2>
+            <p>Our proprietary AI model breaks down every frame of the video to analyze 33 key body landmarks. It doesn't just watch the game; it understands the biomechanics.</p>
+
+            <div class="tech-point">
+                <i class="fa-solid fa-bullseye"></i>
+                <div>
+                    <span class="point-title">Pose Estimation</span>
+                    <span class="point-desc">Utilizing MediaPipe & TensorFlow to track skeletal movement with 98% accuracy.</span>
+                </div>
+            </div>
+
+            <div class="tech-point">
+                <i class="fa-solid fa-wave-square"></i>
+                <div>
+                    <span class="point-title">Frame-by-Frame Analysis</span>
+                    <span class="point-desc">Processing 60 frames per second to catch micro-movements invisible to the naked eye.</span>
+                </div>
+            </div>
+
+            <div class="tech-point">
+                <i class="fa-solid fa-brain"></i>
+                <div>
+                    <span class="point-title">Neural Scoring</span>
+                    <span class="point-desc">Comparing player data against a database of professional athletes to generate a 'Skill Score'.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- METRICS GRID -->
+    <div class="metrics-section">
+        <h2 style="font-family:'Teko'; font-size:3rem; margin:0;">WHAT WE MEASURE</h2>
+        <p style="color:#94a3b8;">The data points that define a legend.</p>
+
+        <div class="grid-container">
+            <div class="metric-card">
+                <i class="fa-solid fa-person-running metric-icon"></i>
+                <div class="metric-title">Kinetic Energy</div>
+                <div class="metric-text">Measuring the force transfer from body to ball during shots or throws.</div>
+            </div>
+            <div class="metric-card">
+                <i class="fa-solid fa-stopwatch metric-icon"></i>
+                <div class="metric-title">Reaction Time</div>
+                <div class="metric-text">Calculating the millisecond delay between visual stimulus and muscular response.</div>
+            </div>
+            <div class="metric-card">
+                <i class="fa-solid fa-ruler-combined metric-icon"></i>
+                <div class="metric-title">Posture Angle</div>
+                <div class="metric-text">Analyzing limb angles (e.g., Elbow extension in bowling) to prevent injuries.</div>
+            </div>
+            <div class="metric-card">
+                <i class="fa-solid fa-crosshairs metric-icon"></i>
+                <div class="metric-title">Consistency</div>
+                <div class="metric-text">Tracking repetition accuracy over multiple attempts to judge reliability.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="stack-section">
+        <h2 style="font-family:'Teko'; font-size:2.5rem; color:#94a3b8;">POWERED BY</h2>
+        <div class="stack-logos">
+            <div class="stack-item"><i class="fa-brands fa-python" style="color:#ffde57;"></i><span>Python</span></div>
+            <div class="stack-item"><i class="fa-brands fa-java" style="color:#f89820;"></i><span>Java Spring Boot</span></div>
+            <div class="stack-item"><i class="fa-solid fa-database" style="color:#00f2ea;"></i><span>MySQL</span></div>
+            <div class="stack-item"><i class="fa-brands fa-google" style="color:#ea4335;"></i><span>TensorFlow</span></div>
+            <div class="stack-item"><i class="fa-solid fa-eye" style="color:#bd00ff;"></i><span>OpenCV</span></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-bottom">
+        <p>2025 © Project Zenith Ltd. All rights reserved.</p>
+        <div style="margin-top:10px;">Crafted by <strong>Zenith Tech Team</strong></div>
+    </div>
+
+</body>
+</html>

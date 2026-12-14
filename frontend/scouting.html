@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Zenith | Global Scouting Network</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --neon-cyan: #00f2ea;
+            --neon-pink: #ff0055;
+            --neon-yellow: #f59e0b;
+            --dark-base: #05070a;
+            --glass: rgba(16, 20, 30, 0.85);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background-color: var(--dark-base);
+            
+            /* TACTICAL BACKGROUND */
+            background-image: 
+                linear-gradient(to bottom, rgba(5, 7, 10, 0.9), rgba(5, 7, 10, 0.7)),
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 4rem; position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(15px); border-bottom: 1px solid rgba(0, 242, 234, 0.2);
+            background: rgba(5, 7, 10, 0.9);
+        }
+
+        .logo { font-family: 'Teko', sans-serif; font-size: 2rem; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan); }
+
+        .nav-links a { text-decoration: none; color: #94a3b8; font-weight: 600; font-size: 1.1rem; margin: 0 15px; transition: 0.3s; text-transform: uppercase; }
+        .nav-links a:hover, .nav-links a.active { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+
+        /* HEADER */
+        .scout-header {
+            text-align: center; padding: 3rem 1rem;
+            background: radial-gradient(circle, rgba(0, 242, 234, 0.05) 0%, transparent 70%);
+        }
+        .scout-header h1 { font-family: 'Teko', sans-serif; font-size: 4rem; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .scout-header p { color: #94a3b8; font-size: 1.2rem; }
+
+        /* FILTERS */
+        .filter-container {
+            display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;
+            padding: 1rem 4rem; position: sticky; top: 80px; z-index: 900;
+        }
+
+        .filter-box {
+            background: var(--glass); border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 20px; border-radius: 30px; display: flex; align-items: center; gap: 10px;
+            backdrop-filter: blur(10px); transition: 0.3s;
+        }
+        .filter-box:hover { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 242, 234, 0.2); }
+        
+        .filter-box select {
+            background: transparent; border: none; color: white; font-family: 'Rajdhani'; font-size: 1rem; outline: none; cursor: pointer;
+        }
+        .filter-box i { color: var(--neon-cyan); }
+
+        .search-btn {
+            background: var(--neon-cyan); color: black; border: none; padding: 10px 30px;
+            border-radius: 30px; font-weight: 700; cursor: pointer; text-transform: uppercase;
+            font-family: 'Teko', sans-serif; font-size: 1.2rem; transition: 0.3s;
+        }
+        .search-btn:hover { box-shadow: 0 0 20px var(--neon-cyan); transform: scale(1.05); }
+
+        /* PLAYER GRID */
+        .player-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; padding: 2rem 4rem;
+        }
+
+        /* CARD STYLE */
+        .player-card {
+            background: rgba(20, 25, 35, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; overflow: hidden; position: relative;
+            transition: 0.4s; cursor: pointer;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 40px rgba(0, 242, 234, 0.15);
+        }
+
+        .card-image {
+            width: 100%; height: 250px; object-fit: cover;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-score {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(0,0,0,0.8); color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 5px 12px; border-radius: 10px;
+            font-family: 'Teko'; font-size: 1.5rem; font-weight: 700;
+            box-shadow: 0 0 10px rgba(0, 242, 234, 0.3);
+        }
+
+        .card-info { padding: 1.5rem; }
+        .player-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; }
+        .player-role { color: #94a3b8; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; }
+        .tags { display: flex; gap: 10px; flex-wrap: wrap; }
+        .tag { background: rgba(255,255,255,0.05); padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; color: #ccc; }
+
+        .view-btn {
+            display: block; width: 100%; text-align: center;
+            margin-top: 20px; padding: 10px;
+            border: 1px solid #333; border-radius: 8px;
+            color: white; text-decoration: none; transition: 0.3s;
+            text-transform: uppercase; font-weight: 600; cursor: pointer;
+        }
+        .view-btn:hover { background: var(--neon-cyan); color: black; border-color: var(--neon-cyan); }
+
+        /* --- MODAL CSS --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+            z-index: 2000; display: none; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            width: 800px; max-width: 90%;
+            background: rgba(15, 20, 30, 0.95);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 20px; overflow: hidden;
+            display: flex; flex-direction: column;
+            box-shadow: 0 0 50px rgba(0, 242, 234, 0.2);
+            transform: scale(0.8); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+        .modal-header {
+            padding: 20px 30px; border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(90deg, rgba(0,242,234,0.1), transparent);
+        }
+        .modal-body { display: flex; padding: 0; }
+        .modal-left { width: 40%; padding: 30px; border-right: 1px solid rgba(255,255,255,0.1); text-align: center; }
+        .modal-right { width: 60%; padding: 30px; }
+
+        .modal-avatar {
+            width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--neon-cyan); margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(0, 242, 234, 0.3);
+        }
+
+        .skill-bar-container { margin-bottom: 15px; }
+        .skill-info { display: flex; justify-content: space-between; color: #ccc; font-size: 0.9rem; margin-bottom: 5px; }
+        .progress-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--neon-cyan); width: 0%; transition: width 1s ease; }
+
+        .close-btn { color: white; font-size: 1.5rem; cursor: pointer; transition: 0.3s; }
+        .close-btn:hover { color: var(--neon-pink); }
+
+        .contact-btn {
+            background: var(--neon-cyan); color: black; border: none; padding: 12px 0; width: 100%;
+            font-weight: bold; font-family: 'Teko'; font-size: 1.3rem; border-radius: 8px; cursor: pointer;
+            margin-top: 20px; transition: 0.3s;
+        }
+        .contact-btn:hover { background: white; box-shadow: 0 0 20px var(--neon-cyan); }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem; }
+            .filter-container { padding: 1rem; }
+            .player-grid { padding: 1rem; grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .modal-body { flex-direction: column; }
+            .modal-left, .modal-right { width: 100%; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    
+    <!-- MASTER NAVBAR (Paste this in ALL 4 files) -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bolt" style="color:var(--neon-cyan)"></i> PROJECT<span>ZENITH</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="scouting.html">Scouting</a>
+            <a href="aitech.html">AI Tech</a>
+            <a href="about.html">About</a>
+        </div>
+        
+        <!-- Sign In Button (Sirf Home par le jayega) -->
+        <a href="index.html" class="nav-btn" style="text-decoration:none; text-align:center;">Sign In</a>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="scout-header">
+        <h1>Global Talent Pool</h1>
+        <p>AI-Verified Athletes. Ready for the Big Leagues.</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-container">
+        <div class="filter-box"><i class="fa-solid fa-medal"></i><select><option>All Sports</option><option>Cricket</option><option>Football</option></select></div>
+        <div class="filter-box"><i class="fa-solid fa-user-tag"></i><select><option>Role</option><option>Batsman</option><option>Bowler</option></select></div>
+        <div class="filter-box"><i class="fa-solid fa-location-dot"></i><select><option>Location</option><option>Delhi</option><option>Mumbai</option></select></div>
+        <button class="search-btn"><i class="fa-solid fa-search"></i> Find</button>
+    </div>
+
+    <!-- PLAYERS GRID -->
+    <div class="player-grid">
+        
+        <!-- CARD 1 -->
+        <div class="player-card">
+            <div class="card-score">98.5</div>
+            <img src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?q=80&w=500&auto=format&fit=crop" class="card-image">
+            <div class="card-info">
+                <div class="player-name">Vishal Chaudhary</div>
+                <div class="player-role">Cricket • Batsman</div>
+                <div class="tags">
+                    <span class="tag">Age: 21</span><span class="tag">UP, India</span><span class="tag" style="color:var(--neon-cyan)">Pro Ready</span>
+                </div>
+                <a onclick="openModal('Vishal Chaudhary', 'Cricket • Batsman', '98.5', 'https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?q=80&w=500', 'UP, India', '21', [92, 85, 88])" class="view-btn">View Profile</a>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="player-card">
+            <div class="card-score">96.2</div>
+            <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=500&auto=format&fit=crop" class="card-image">
+            <div class="card-info">
+                <div class="player-name">Ayush Yadav</div>
+                <div class="player-role">Cricket • All Rounder</div>
+                <div class="tags">
+                    <span class="tag">Age: 20</span><span class="tag">Delhi, India</span><span class="tag" style="color:var(--neon-yellow)">Rising Star</span>
+                </div>
+                <a onclick="openModal('Ayush Yadav', 'Cricket • All Rounder', '96.2', 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=500', 'Delhi, India', '20', [88, 90, 85])" class="view-btn">View Profile</a>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="player-card">
+            <div class="card-score" style="color:var(--neon-pink); border-color:var(--neon-pink);">88.4</div>
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=500&auto=format&fit=crop" class="card-image">
+            <div class="card-info">
+                <div class="player-name">Rohan Das</div>
+                <div class="player-role">Athletics • Sprinter</div>
+                <div class="tags">
+                    <span class="tag">Age: 19</span><span class="tag">Mumbai, India</span>
+                </div>
+                <a onclick="openModal('Rohan Das', 'Athletics • Sprinter', '88.4', 'https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=500', 'Mumbai, India', '19', [80, 95, 82])" class="view-btn">View Profile</a>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="player-card">
+            <div class="card-score">91.0</div>
+            <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?q=80&w=500&auto=format&fit=crop" class="card-image">
+            <div class="card-info">
+                <div class="player-name">Prakash Singh</div>
+                <div class="player-role">Football • Striker</div>
+                <div class="tags">
+                    <span class="tag">Age: 22</span><span class="tag">Punjab, India</span>
+                </div>
+                <a onclick="openModal('Prakash Singh', 'Football • Striker', '91.0', 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?q=80&w=500', 'Punjab, India', '22', [90, 88, 85])" class="view-btn">View Profile</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PROFILE MODAL POPUP -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="margin:0; font-family:'Teko'; color:white; font-size:2rem;">ATHLETE DOSSIER</h2>
+                <i class="fa-solid fa-xmark close-btn" onclick="closeModal()"></i>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Left: Image & Info -->
+                <div class="modal-left">
+                    <img src="" id="mImage" class="modal-avatar">
+                    <h2 id="mName" style="margin:0; font-size:1.8rem;">--</h2>
+                    <p id="mRole" style="color:#94a3b8; margin:5px 0 20px;">--</p>
+                    
+                    <div style="text-align:left; background:rgba(255,255,255,0.05); padding:15px; border-radius:10px;">
+                        <p style="margin:5px 0;"><i class="fa-solid fa-location-dot" style="color:var(--neon-cyan); width:20px;"></i> <span id="mLoc">--</span></p>
+                        <p style="margin:5px 0;"><i class="fa-solid fa-ruler-vertical" style="color:var(--neon-cyan); width:20px;"></i> Age: <span id="mAge">--</span></p>
+                        <p style="margin:5px 0;"><i class="fa-solid fa-bolt" style="color:var(--neon-cyan); width:20px;"></i> Score: <span id="mScore" style="color:var(--neon-yellow); font-weight:bold;">--</span></p>
+                    </div>
+
+                    <button class="contact-btn"><i class="fa-solid fa-envelope"></i> CONTACT ATHLETE</button>
+                </div>
+
+                <!-- Right: Stats -->
+                <div class="modal-right">
+                    <h3 style="margin-top:0; color:var(--neon-cyan); font-family:'Teko'; font-size:1.5rem;">AI SKILL BREAKDOWN</h3>
+                    
+                    <div class="skill-bar-container">
+                        <div class="skill-info"><span>Technique</span><span id="s1">--</span></div>
+                        <div class="progress-bg"><div class="progress-fill" id="p1"></div></div>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-info"><span>Power / Strength</span><span id="s2">--</span></div>
+                        <div class="progress-bg"><div class="progress-fill" id="p2"></div></div>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-info"><span>Consistency</span><span id="s3">--</span></div>
+                        <div class="progress-bg"><div class="progress-fill" id="p3"></div></div>
+                    </div>
+
+                    <h3 style="margin-top:20px; color:var(--neon-cyan); font-family:'Teko'; font-size:1.5rem;">LATEST HIGHLIGHT</h3>
+                    <div style="width:100%; height:180px; background:black; border-radius:10px; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center;">
+                        <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=500" style="width:100%; height:100%; object-fit:cover; opacity:0.5;">
+                        <i class="fa-solid fa-play-circle" style="position:absolute; font-size:3rem; color:white; cursor:pointer;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const modal = document.getElementById('profileModal');
+
+        function openModal(name, role, score, img, loc, age, stats) {
+            document.getElementById('mName').innerText = name;
+            document.getElementById('mRole').innerText = role;
+            document.getElementById('mScore').innerText = score;
+            document.getElementById('mImage').src = img;
+            document.getElementById('mLoc').innerText = loc;
+            document.getElementById('mAge').innerText = age;
+
+            // Update Bars
+            document.getElementById('s1').innerText = stats[0] + "%";
+            document.getElementById('p1').style.width = stats[0] + "%";
+            
+            document.getElementById('s2').innerText = stats[1] + "%";
+            document.getElementById('p2').style.width = stats[1] + "%";
+            
+            document.getElementById('s3').innerText = stats[2] + "%";
+            document.getElementById('p3').style.width = stats[2] + "%";
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>

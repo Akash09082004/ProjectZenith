@@ -1,0 +1,140 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+}
+
+/* --- BACKGROUND STADIUM IMAGE --- */
+.bg-layer {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Ek badhiya dark stadium ki image */
+    background: url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+    filter: brightness(0.4); /* Thoda andhera taaki text dikhe */
+    z-index: -1;
+}
+
+.main-wrapper {
+    display: flex;
+    width: 1000px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.05); /* Glass Effect Base */
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+/* --- LEFT SIDE: BRANDING --- */
+.brand-panel {
+    flex: 1;
+    padding: 60px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    background: linear-gradient(135deg, rgba(0,0,0,0.6), transparent);
+}
+
+.zenith-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.highlight { color: #00ffcc; text-shadow: 0 0 20px rgba(0,255,204,0.6); }
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.feature-item {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.feature-item span { margin-left: 10px; }
+
+/* --- RIGHT SIDE: FORM --- */
+.form-panel {
+    flex: 1;
+    position: relative;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glass-form {
+    width: 100%;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+h2 { color: white; margin-bottom: 20px; font-family: 'Oswald', sans-serif; letter-spacing: 1px; }
+
+label { color: #ccc; font-size: 0.85rem; display: block; margin-bottom: 5px; }
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus { border-color: #00ffcc; background: rgba(0, 0, 0, 0.8); }
+select option { background: #000; color: white; }
+
+.input-row { display: flex; gap: 15px; }
+.half-input { width: 50%; }
+
+.action-btn {
+    width: 100%;
+    padding: 12px;
+    background: #00ffcc;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.action-btn:hover { background: #fff; box-shadow: 0 0 15px #00ffcc; }
+
+.toggle-text {
+    text-align: center;
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.toggle-text span { color: #00ffcc; font-weight: 600; text-decoration: underline; }
+
+.hidden { display: none; }
